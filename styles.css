@@ -1,0 +1,158 @@
+/* ============ Bomberman — glassmorphism UI ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --accent: #feca57;
+}
+
+html, body {
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #eef2ff;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  overflow-x: hidden;
+}
+
+/* soft animated glow orbs behind everything */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.4;
+  z-index: -1;
+  animation: float 14s ease-in-out infinite alternate;
+}
+body::before {
+  width: 420px; height: 420px; top: -120px; left: -100px;
+  background: radial-gradient(circle, #ff6b6b, transparent 70%);
+}
+body::after {
+  width: 520px; height: 520px; bottom: -160px; right: -140px;
+  background: radial-gradient(circle, #48dbfb, transparent 70%);
+  animation-delay: -6s;
+}
+@keyframes float {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(60px, -50px) scale(1.15); }
+}
+
+#stage {
+  position: relative;
+  width: 740px;
+  max-width: 96vw;
+  margin: 26px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---- glass panels ---- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* ---- HUD ---- */
+#hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px 24px;
+  width: 100%;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+#hud b { color: var(--accent); font-size: 16px; }
+
+/* ---- canvas ---- */
+#game {
+  border-radius: 12px;
+  display: block;
+  background: #16162a;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---- overlay (start / win / lose) ---- */
+#overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 740px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  background: rgba(10, 8, 30, 0.66);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 12px;
+  transition: opacity 0.25s ease;
+  padding: 0 30px;
+}
+#overlay.hidden { opacity: 0; pointer-events: none; }
+
+#ov-title {
+  font-size: 40px;
+  letter-spacing: 3px;
+  background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+#ov-msg { font-size: 14px; line-height: 2; opacity: 0.88; }
+
+#ov-btn {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 12px 38px;
+  border-radius: 14px;
+  cursor: pointer;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--glass-border);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#ov-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 26px rgba(254, 202, 87, 0.4);
+}
+#ov-btn:active { transform: scale(0.97); }
+
+/* ---- pickup toast ---- */
+#toast {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 20px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+#toast.show { opacity: 1; }
+
+@media (max-width: 560px) {
+  #hud { gap: 10px; font-size: 12px; }
+  #ov-title { font-size: 26px; }
+}

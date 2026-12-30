@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bomberman</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="720" height="720"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="glass">
+      <span class="stat">Level <b id="hud-level">1</b></span>
+      <span class="stat">Lives <b id="hud-lives">❤❤❤</b></span>
+      <span class="stat">Bombs <b id="hud-bombs">1</b></span>
+      <span class="stat">Power <b id="hud-power">1</b></span>
+      <span class="stat">Speed <b id="hud-speed">1</b></span>
+      <span class="stat">Enemies <b id="hud-enemies">0</b></span>
+    </div>
+
+    <!-- Start / game-over / level-clear overlay -->
+    <div id="overlay" class="glass">
+      <h1 id="ov-title">💣 BOMBERMAN</h1>
+      <p id="ov-msg">
+        Arrow Keys / WASD — move &nbsp;·&nbsp; Space — place bomb<br>
+        R — restart<br><br>
+        Destroy blocks, grab power-ups and blow up every
+        enemy to clear the level.
+      </p>
+      <button id="ov-btn">Start Game</button>
+    </div>
+
+    <div id="toast" class="glass"></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
